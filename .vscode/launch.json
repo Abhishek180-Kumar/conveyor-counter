@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Run on synthetic demo (live window)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py",
+      "args": ["--video", "samples/synthetic_demo.mp4", "--calib", "samples/synthetic_demo_calib.json", "--out", "output_synthetic_demo", "--show"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2. Calibrate MY video (edit path)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/tools/calibrate.py",
+      "args": ["--video", "my_belt.mp4", "--out", "my_calib.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3. Run on MY video (edit path)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py",
+      "args": ["--video", "my_belt.mp4", "--calib", "my_calib.json", "--out", "output_mine", "--show"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "4. Run on webcam / phone camera",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py",
+      "args": ["--camera", "0", "--calib", "my_calib.json", "--show"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "5. Evaluate synthetic run",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/tools/evaluate.py",
+      "args": ["--gt", "samples/synthetic_demo_gt.json", "--out", "output_synthetic_demo"],
+      "console": "integratedTerminal"
+    }
+  ]
+}
